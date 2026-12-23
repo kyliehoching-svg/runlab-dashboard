@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>RunLab — Garmin Running Dashboard</title>
+<style>
+:root{--bg:#0b1117;--panel:#131d26;--panel2:#182530;--line:#263743;--muted:#91a4b2;--text:#f2f6f8;--lime:#c8f169;--cyan:#62d8d0;--orange:#ffad66;--red:#e46d72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#20323b 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:26px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#101820;display:grid;place-items:center;font-size:23px;font-weight:900}.eyebrow{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.brand h1{font-size:22px;margin:1px 0 0}.meta{color:var(--muted);font-size:11px;text-align:right}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:22px 0 18px}.hero h2{font-size:29px;letter-spacing:-1px;margin:0}.hero p{color:var(--muted);margin:5px 0 0}.pill{border:1px solid #3c5260;background:#17242d;color:#dbe8ee;border-radius:30px;padding:8px 12px;font-size:11px;white-space:nowrap}
+button,select,input{font:inherit}button{border:0;border-radius:9px;padding:9px 13px;background:var(--lime);color:#111a20;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.sync-status{font-size:12px;color:var(--muted);margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.card{background:linear-gradient(145deg,var(--panel),#111a22);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.k-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-weight:700}.k-value{font-size:28px;font-weight:760;letter-spacing:-1px;margin:7px 0 2px;font-variant-numeric:tabular-nums}.k-sub{font-size:11px;color:var(--muted)}.accent{color:var(--lime)}.section{margin-top:16px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 11px}.section-head h3{margin:0;font-size:16px}.section-head span{font-size:10px;color:var(--muted)}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.insight{background:var(--panel2);border-radius:11px;padding:12px}.insight b{display:block;font-size:19px;margin-top:4px}.insight small{color:var(--muted)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:11px}.chart-card{min-height:255px}.chart{width:100%;height:220px;display:block;margin-top:5px}.legend{display:flex;gap:14px;color:var(--muted);font-size:10px;margin-top:2px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:5px}
+.controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.control{display:flex;flex-direction:column;gap:4px}.control label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.control input,.control select,select{background:#17242d;color:var(--text);border:1px solid #3b505d;padding:8px 9px;border-radius:8px;min-width:130px}
+.metrics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.metric-card{min-height:250px}.metric-card .chart{height:200px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:9px 8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid #22313b;font-size:12px}td.num{text-align:right;font-variant-numeric:tabular-nums}.activity-name{font-weight:650}.sub{color:var(--muted);font-size:10px}.tag{display:inline-block;border:1px solid #526b42;color:var(--lime);border-radius:20px;padding:2px 7px;font-size:9px;margin-left:5px}
+.notice{border:1px solid #64513b;background:#2a2119;color:#f5d2a9;padding:11px 13px;border-radius:11px;font-size:11px;margin-top:13px}.muted-note{font-size:11px;color:var(--muted);margin-top:8px}
+.zone-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.zone{background:var(--panel2);border-radius:10px;padding:11px}.zone b{display:block;font-size:19px;margin:5px 0}.zone small{color:var(--muted);font-size:10px}.bar{height:7px;background:#263743;border-radius:8px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--cyan)}
+.calendar-head{display:flex;align-items:center;gap:10px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dayname{text-align:center;color:var(--muted);font-size:10px;padding:5px}.day{background:#17242d;border:1px solid #243642;border-radius:8px;min-height:68px;padding:6px;font-size:10px;color:var(--muted)}.day.active{border-color:#77964b;background:#202d24;color:var(--text)}.day .km{display:block;color:var(--lime);font-weight:750;margin-top:6px}.day.empty{background:transparent;border-color:transparent}
+.compare-result{overflow:auto}.compare-result table{min-width:700px}.better{color:var(--lime)}.worse{color:var(--orange)}.neutral{color:var(--muted)}
+.empty-chart{height:220px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.footer{margin-top:18px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.charts,.metrics-grid{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.zone-list{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.meta{text-align:left}}
+@media(max-width:480px){.wrap{padding:17px 12px 40px}.k-value{font-size:24px}.brand h1{font-size:19px}.day{min-height:55px;padding:4px;font-size:9px}}
+
+.monthly-table table{min-width:720px}.monthly-table td:first-child{font-weight:650}.monthly-table .current-month{color:var(--lime)}
+.vdot-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+.vdot-score{font-size:38px;font-weight:800;letter-spacing:-1.5px;color:var(--lime);font-variant-numeric:tabular-nums;margin:4px 0}
+.vdot-meta{font-size:11px;color:var(--muted);line-height:1.55}.vdot-table{min-width:440px}.vdot-table td,.pace-table td{font-variant-numeric:tabular-nums}
+.pace-table{min-width:560px}.pace-zone{font-weight:750;color:var(--lime)}.method-note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:10px}
+@media(max-width:850px){.vdot-layout{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">R</div><div><div class="eyebrow">Personal performance</div><h1>RUNLAB <span style="color:var(--muted);font-weight:400">/ GARMIN</span></h1></div></div><div class="meta" id="syncMeta">Loading your training data…</div></header>
+<section class="hero"><div><div class="eyebrow">Running overview</div><h2>Your training, <span class="accent">in focus.</span></h2><p id="dateRange">Your last 12 months of running</p></div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button id="syncBtn">↻ Sync Garmin</button><div class="pill">● LOCAL DATA · PRIVATE ON YOUR MAC</div></div></section>
+<div id="error" class="notice" style="display:none"></div><div id="syncStatus" class="sync-status" role="status" aria-live="polite"></div>
+<section class="grid" id="stats"></section>
+
+<section class="section card monthly-table">
+ <div class="section-head"><h3>Monthly training statistics</h3><span>LAST 12 MONTHS · GARMIN DATA</span></div>
+ <div class="table-wrap"><table><thead><tr><th>Month</th><th class="num">Distance</th><th class="num">Training time</th><th class="num">Average pace</th><th class="num">Sessions</th><th class="num">Ascent</th></tr></thead><tbody id="monthlyStatsRows"></tbody></table></div>
+ <div class="muted-note">Monthly pace is calculated from total recorded running duration ÷ total distance. Ascent is the sum of Garmin activity elevationGain values.</div>
+</section>
+
+<section class="section card"><div class="section-head"><h3>Performance snapshot</h3><span>GARMIN-SOURCED METRICS</span></div><div class="insights" id="insights"></div></section>
+<section class="section charts">
+ <div class="card chart-card"><div class="section-head"><h3>Monthly mileage</h3><span>KM</span></div><canvas id="monthlyChart" class="chart"></canvas></div>
+ <div class="card chart-card"><div class="section-head"><h3>Monthly training time</h3><span>HOURS</span></div><canvas id="monthlyTimeChart" class="chart"></canvas></div>
+</section>
+<section class="section card">
+ <div class="section-head"><h3>Training calendar</h3><div class="calendar-head"><button id="prevMonth" type="button">‹</button><strong id="calendarMonth"></strong><button id="nextMonth" type="button">›</button></div></div>
+ <div class="calendar" id="calendar"></div><div class="muted-note">Each marked date shows your total running distance for that day. Select another month with the arrows.</div>
+</section>
+<section class="section card">
+ <div class="section-head"><h3>Heart-rate zone distribution</h3><span>GARMIN-REPORTED TIME IN ZONES</span></div>
+ <div class="zone-list" id="hrZones"></div>
+ <div class="section-head" style="margin-top:14px"><h3>RQ heart-rate reference ranges</h3><span>FROM YOUR SCREENSHOT · BPM</span></div>
+ <div class="zone-list">
+  <div class="zone"><small>Zone 1</small><b>139–162</b><small>bpm</small></div>
+  <div class="zone"><small>Zone 2</small><b>162–177</b><small>bpm</small></div>
+  <div class="zone"><small>Zone 3</small><b>177–183</b><small>bpm</small></div>
+  <div class="zone"><small>Zone 4</small><b>183–193</b><small>bpm</small></div>
+  <div class="zone"><small>Zone 5</small><b>193–201</b><small>bpm</small></div>
+ </div>
+ <div class="muted-note">Durations are aggregated from Garmin's hrTimeInZone fields for the selected date range. Your RQ screenshot showed HR reference zones: Z1 139–162, Z2 162–177, Z3 177–183, Z4 183–193, Z5 193–201 bpm. Garmin's saved zone boundaries may differ, so treat these ranges as an RQ reference until settings are confirmed.</div>
+</section>
+<section class="section card">
+ <div class="section-head"><h3>Compare two training periods</h3><span>CHANGE THE DATES TO COMPARE</span></div>
+ <div class="controls">
+  <div class="control"><label>Period A · from</label><input type="date" id="aStart"></div><div class="control"><label>Period A · to</label><input type="date" id="aEnd"></div>
+  <div class="control"><label>Period B · from</label><input type="date" id="bStart"></div><div class="control"><label>Period B · to</label><input type="date" id="bEnd"></div>
+  <button id="compareBtn" type="button">Compare periods</button>
+ </div>
+ <div class="compare-result" id="compareResult" style="margin-top:14px"></div>
+ <div class="muted-note">For pace, ground contact time and vertical oscillation, lower values are not automatically better in every context. Use the comparison alongside route, terrain, effort and recovery.</div>
+</section>
+<section class="section card">
+ <div class="section-head"><h3>Running mechanics · selected period</h3><span>ACTIVITY-LEVEL AVERAGES</span></div>
+ <div class="controls"><div class="control"><label>From</label><input type="date" id="metricStart"></div><div class="control"><label>To</label><input type="date" id="metricEnd"></div><button id="metricApply" type="button">Update charts</button></div>
+ <div class="metrics-grid" id="mechanicsCharts" style="margin-top:13px"></div>
+ <div class="muted-note">“Move” is represented by Garmin vertical ratio (%) as the closest available field; it is not confirmed to be identical to RQ's proprietary Move metric. Flight time and contact/flight ratio are derived from cadence and ground-contact time, not direct Garmin fields.</div>
+</section>
+<section class="section charts">
+ <div class="card chart-card"><div class="section-head"><h3>VO₂ max trend</h3><span>GARMIN-SOURCED · ML/KG/MIN</span></div><canvas id="vo2Chart" class="chart"></canvas><div class="muted-note">X-axis: month · Y-axis: VO₂ max (mL/kg/min). Garmin values are recorded activity values, grouped by month. This is separate from calculated VDOT.</div></div>
+ <div class="card chart-card"><div class="section-head"><h3>VDOT race predictor</h3><span>JACK DANIELS · CALCULATED</span></div>
+  <div id="vdotPredictionSummary" class="vdot-meta">Waiting for qualifying performance data…</div>
+  <div class="table-wrap"><table class="vdot-table"><thead><tr><th>Distance</th><th class="num">Predicted time</th><th class="num">Average pace</th></tr></thead><tbody id="vdotPredictionRows"></tbody></table></div>
+  <div class="method-note">Equivalent performances calculated with Daniels' running oxygen-cost equation and the relationship between race duration and sustainable VO₂. Assumptions: the 5 km benchmark represents a maximal, evenly paced effort; predicted races are run in comparable conditions with suitable distance-specific preparation. Course, heat, altitude, pacing and endurance can materially change actual results.</div>
+ </div>
+</section>
+<section class="section card">
+ <div class="section-head"><h3>Current running level & training pace zones</h3><span>VDOT · NOT HEART-RATE ZONES</span></div>
+ <div class="vdot-layout">
+  <div>
+   <div class="k-label">Current estimated VDOT</div><div id="vdotScore" class="vdot-score">—</div>
+   <div id="vdotBenchmark" class="vdot-meta">No qualifying performance benchmark found.</div>
+   <div class="method-note">RunLab's estimated running level is based on the newest qualifying race or time trial using the Jack Daniels VDOT method. Qualifying records are explicitly labelled Race, TT, Time Trial or Parkrun (or marked as a Garmin race event); ordinary runs and Garmin VO₂ max are excluded. It is not RQ's proprietary Runlevel score and is not Garmin VO₂ max.</div>
+  </div>
+  <div>
+   <div class="section-head"><h3>Jack Daniels training paces</h3><span>MIN/KM</span></div>
+   <div class="table-wrap"><table class="pace-table"><thead><tr><th>Zone</th><th>Intensity</th><th class="num">Pace range</th></tr></thead><tbody id="trainingPaceRows"></tbody></table></div>
+   <div class="method-note">Pace ranges use Daniels-style intensity bands as a percentage of VDOT (E 59–74%, M 75–84%, T 83–88%, I 95–100%, R 105–120%) and the standard running oxygen-cost equation. E = easy, M = marathon, T = threshold, I = interval, R = repetition. Adjust for terrain, heat, fatigue and workout purpose. These are pace zones, not Garmin heart-rate zones.</div>
+  </div>
+ </div>
+</section>
+<section class="section charts">
+ <div class="card chart-card"><div class="section-head"><h3>Lactate-threshold trend</h3><span>PACE + HEART RATE</span></div><div class="empty-chart">No lactate-threshold history was included in this Garmin export.<br>When Garmin supplies dated threshold pace / HR records, this chart can plot them.<br><br>X-axis: month · Y-axis: threshold pace (min/km) and HR (bpm).</div></div>
+ <div class="card chart-card"><div class="section-head"><h3>Pace trend</h3><span>MIN / KM · LOWER IS FASTER</span></div><canvas id="paceChart" class="chart"></canvas><div class="muted-note">X-axis: activity date · Y-axis: average pace (min/km).</div></div>
+</section>
+<section class="section card"><div class="section-head"><h3>Recent runs</h3><select id="typeFilter"><option value="all">All running types</option><option value="running">Outdoor running</option><option value="track_running">Track running</option><option value="trail_running">Trail running</option><option value="treadmill_running">Treadmill running</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th class="num">Distance</th><th class="num">Pace</th><th class="num">Avg HR</th><th class="num">Cadence</th></tr></thead><tbody id="runRows"></tbody></table></div></section>
+<div class="notice" id="dataNote">Metric note: averages are descriptive, not a medical assessment. RQ Runlevel and other proprietary scores are not recreated unless their formula can be validated.</div>
+<footer class="footer"><span>RUNLAB · Built for your personal Garmin training</span><span id="recordCount"></span></footer>
+</main>
+<script>
+const runTypes=new Set(["running","track_running","trail_running","treadmill_running","virtual_run"]);
+let allRuns=[],allDetails={};let calendarDate=new Date();
+const $=id=>document.getElementById(id);
+const num=v=>Number.isFinite(Number(v))?Number(v):null;
+const dateOf=a=>new Date((a.startTimeLocal||"").replace(" ","T"));
+const keyDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+const paceSec=a=>{let s=num(a.averageSpeed);return s&&s>0?1000/s:null};
+const fmtPace=s=>s&&s>0?`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`:"—";
+const fmtDuration=s=>{if(!s||s<0)return "0m";let h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h?`${h}h ${m}m`:`${m}m`};
+const fmtHM=s=>{let h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`};
+const fmtNum=(v,d=1)=>v===null||!Number.isFinite(v)?"—":Number(v).toFixed(d);
+function runsInRange(start,end){let s=new Date(start+"T00:00:00"),e=new Date(end+"T23:59:59");return allRuns.filter(a=>runTypes.has(a.activityType?.typeKey)&&dateOf(a)>=s&&dateOf(a)<=e)}
+function avg(arr){let v=arr.map(num).filter(x=>x!==null&&x>0);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
+function drawChart(id,labels,values,color,yLabel,xLabel,formatY){
+ const c=$(id);if(!c)return;const ctx=c.getContext("2d"),w=c.clientWidth||600,h=c.clientHeight||220,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const vals=values.map(num),valid=vals.filter(v=>v!==null);const p={l:48,r:12,t:16,b:40},cw=w-p.l-p.r,ch=h-p.t-p.b;
+ ctx.font="10px sans-serif";ctx.fillStyle="#91a4b2";ctx.strokeStyle="#263743";ctx.lineWidth=1;
+ if(!valid.length){ctx.textAlign="center";ctx.fillText("No data available for this period",w/2,h/2);ctx.save();ctx.translate(12,h/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText(yLabel,0,0);ctx.restore();ctx.textAlign="center";ctx.fillText(xLabel,w/2,h-5);return}
+ let lo=Math.min(...valid),hi=Math.max(...valid);if(lo===hi){lo-=1;hi+=1}let pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+ for(let i=0;i<4;i++){let y=p.t+i*ch/3;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();let v=hi-(hi-lo)*i/3;ctx.textAlign="right";ctx.fillStyle="#91a4b2";ctx.fillText(formatY?formatY(v):v.toFixed(1),p.l-6,y+3)}
+ const pts=vals.map((v,i)=>v===null?null:{x:p.l+(labels.length<=1?cw/2:i*cw/(labels.length-1)),y:p.t+(hi-v)/(hi-lo)*ch});
+ ctx.strokeStyle=color;ctx.lineWidth=2.3;ctx.lineJoin="round";ctx.lineCap="round";ctx.beginPath();let started=false;pts.forEach(pt=>{if(!pt){started=false;return}if(!started){ctx.moveTo(pt.x,pt.y);started=true}else ctx.lineTo(pt.x,pt.y)});ctx.stroke();
+ pts.forEach(pt=>{if(pt){ctx.fillStyle=color;ctx.beginPath();ctx.arc(pt.x,pt.y,3,0,Math.PI*2);ctx.fill()}});
+ ctx.fillStyle="#91a4b2";ctx.textAlign="center";let step=Math.max(1,Math.ceil(labels.length/6));labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)ctx.fillText(l,p.l+(labels.length<=1?cw/2:i*cw/(labels.length-1)),h-23)});
+ ctx.save();ctx.translate(12,h/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillStyle="#91a4b2";ctx.fillText(yLabel,0,0);ctx.restore();ctx.textAlign="center";ctx.fillText(xLabel,p.l+cw/2,h-5);
+}
+function monthSeries(runs,field,mode="avg"){
+ const by={};runs.forEach(a=>{let d=dateOf(a),k=monthKey(d),v=num(a[field]);if(v===null||v<=0)return;(by[k]??=[]).push(v)});
+ const labels=[],values=[];for(let i=11;i>=0;i--){let d=new Date(calendarDate.getFullYear(),calendarDate.getMonth()-i,1),k=monthKey(d),v=by[k]||[];labels.push(d.toLocaleString("en",{month:"short",year:"2-digit"}));values.push(v.length?(mode==="sum"?v.reduce((s,x)=>s+x,0):v.reduce((s,x)=>s+x,0)/v.length):null)}return {labels,values}
+}
+function renderOverview(){
+ const runs=allRuns.filter(a=>runTypes.has(a.activityType?.typeKey)),dist=runs.reduce((s,a)=>s+(num(a.distance)||0),0)/1000,secs=runs.reduce((s,a)=>s+(num(a.duration)||0),0),pace=dist?secs/60/dist:null;
+ $("stats").innerHTML=[["Run distance",`${dist.toFixed(1)} km`,"Last 12 months"],["Total runs",runs.length,"Running activities"],["Average pace",pace?`${fmtPace(pace*60)} /km`:"—","Duration ÷ distance"],["Average weekly volume",`${(dist/52.18).toFixed(1)} km`,"12-month average"]].map(x=>`<div class="card"><div class="k-label">${x[0]}</div><div class="k-value">${x[1]}</div><div class="k-sub">${x[2]}</div></div>`).join("");
+ const vo2=[...runs].sort((a,b)=>dateOf(b)-dateOf(a)).map(a=>num(a.vO2MaxValue)).find(v=>v!==null);
+ $("insights").innerHTML=[["Average heart rate",`${Math.round(avg(runs.map(a=>a.averageHR))||0)} bpm`],["Average cadence",`${Math.round(avg(runs.map(a=>a.averageRunningCadenceInStepsPerMinute))||0)} spm`],["Latest VO₂ max",vo2!==undefined?vo2.toFixed(1):"—"]].map(x=>`<div class="insight"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
+ const mDist=monthSeries(runs,"distance","sum");drawChart("monthlyChart",mDist.labels,mDist.values.map(v=>v===null?null:v/1000),"#c8f169","Distance (km)","Month",v=>v.toFixed(0));
+ const mTime=monthSeries(runs,"duration","sum");drawChart("monthlyTimeChart",mTime.labels,mTime.values.map(v=>v===null?null:v/3600),"#62d8d0","Training time (hours)","Month",v=>v.toFixed(0));
+ const recent=[...runs].sort((a,b)=>dateOf(a)-dateOf(b)).slice(-20);drawChart("paceChart",recent.map(a=>dateOf(a).toLocaleDateString("en",{month:"short",day:"numeric"})),recent.map(paceSec),"#62d8d0","Pace (sec/km)","Activity date",v=>fmtPace(v));
+ const vo=monthSeries(runs,"vO2MaxValue","max");drawChart("vo2Chart",vo.labels,vo.values,"#c8f169","VO₂ max (mL/kg/min)","Month",v=>v.toFixed(1));
+ $("recordCount").textContent=`${runs.length} running activities · ${Object.keys(allDetails).length} detail records`;
+}
+
+function formatPaceSeconds(seconds){
+ if(!Number.isFinite(seconds)||seconds<=0)return "—";
+ const total=Math.round(seconds);
+ return `${Math.floor(total/60)}:${String(total%60).padStart(2,"0")}`;
+}
+function formatBenchmarkTime(seconds){
+ if(!Number.isFinite(seconds)||seconds<=0)return "—";
+ const whole=Math.floor(seconds),tenths=Math.round((seconds-whole)*10);
+ return `${formatRaceTime(whole)}.${tenths===10?0:tenths}`;
+}
+function formatRaceTime(seconds){
+ if(!Number.isFinite(seconds)||seconds<=0)return "—";
+ const total=Math.round(seconds),h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;
+ return h?`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`:`${m}:${String(s).padStart(2,"0")}`;
+}
+function formatTrainingTime(seconds){
+ const total=Math.max(0,Math.round(seconds||0)),h=Math.floor(total/3600),m=Math.floor((total%3600)/60);
+ return `${h}h ${m}m`;
+}
+function renderMonthlyStats(){
+ const runs=allRuns.filter(a=>runTypes.has(a.activityType?.typeKey));
+ const now=new Date(), rows=[];
+ for(let i=11;i>=0;i--){
+  const month=new Date(now.getFullYear(),now.getMonth()-i,1),key=monthKey(month);
+  const items=runs.filter(a=>monthKey(dateOf(a))===key);
+  const distance=items.reduce((s,a)=>s+(num(a.distance)||0),0);
+  const duration=items.reduce((s,a)=>s+(num(a.duration)||0),0);
+  const ascentValues=items.map(a=>num(a.elevationGain)).filter(v=>v!==null&&v>=0);
+  const ascent=ascentValues.length?ascentValues.reduce((s,v)=>s+v,0):null;
+  const pace=distance>0?duration/(distance/1000):null;
+  rows.push(`<tr><td class="${i===0?"current-month":""}">${month.toLocaleString("en",{month:"short",year:"numeric"})}</td><td class="num">${(distance/1000).toFixed(1)} km</td><td class="num">${formatTrainingTime(duration)}</td><td class="num">${formatPaceSeconds(pace)}/km</td><td class="num">${items.length}</td><td class="num">${ascent===null?"—":`${Math.round(ascent)} m`}</td></tr>`);
+ }
+ $("monthlyStatsRows").innerHTML=rows.join("");
+}
+function danielsVO2FromSpeed(speedMPerMin){
+ return -4.60+0.182258*speedMPerMin+0.000104*speedMPerMin*speedMPerMin;
+}
+function danielsPercentVO2(timeMinutes){
+ return 0.8+0.1894393*Math.exp(-0.012778*timeMinutes)+0.2989558*Math.exp(-0.1932605*timeMinutes);
+}
+function danielsVDOT(distanceM,timeSeconds){
+ if(!(distanceM>0&&timeSeconds>0))return null;
+ const minutes=timeSeconds/60,speed=distanceM/minutes;
+ return danielsVO2FromSpeed(speed)/danielsPercentVO2(minutes);
+}
+function qualifyingBenchmarks(runs){
+ return runs.map(a=>{
+  const name=(a.activityName||"").trim(),eventKey=a.eventType?.typeKey||"";
+  const explicit=/\b(?:time[\s-]?trial|tt|race|parkrun)\b/i.test(name)||eventKey==="race";
+  if(!explicit)return null;
+  let distance=num(a.distance),time=num(a.duration),source="Recorded activity distance and duration";
+  if(/\b5\s?km\b|\b5k\b/i.test(name)&&num(a.fastestSplit_5000)>0){
+   distance=5000;time=num(a.fastestSplit_5000);source="Garmin fastest 5 km split";
+  }
+  if(!(distance>=1500&&distance<=45000&&time>0))return null;
+  const score=danielsVDOT(distance,time);
+  if(!Number.isFinite(score)||score<=0)return null;
+  return {activity:a,distance,time,score,source};
+ }).filter(Boolean).sort((a,b)=>{
+  const dateDiff=dateOf(b.activity)-dateOf(a.activity);
+  return dateDiff||b.score-a.score;
+ });
+}
+function danielsSpeedForVO2(vo2){
+ const discriminant=0.182258*0.182258+4*0.000104*(vo2+4.60);
+ return discriminant>0?(-0.182258+Math.sqrt(discriminant))/(2*0.000104):null;
+}
+function predictDanielsTime(distanceM,score){
+ let lo=30,hi=200000;
+ for(let i=0;i<100;i++){
+  const mid=(lo+hi)/2,estimate=danielsVDOT(distanceM,mid);
+  if(estimate>score)lo=mid;else hi=mid;
+ }
+ return (lo+hi)/2;
+}
+function renderVdotAndPaces(){
+ const runs=allRuns.filter(a=>runTypes.has(a.activityType?.typeKey));
+ const benchmark=qualifyingBenchmarks(runs)[0];
+ if(!benchmark){
+  $("vdotScore").textContent="—";
+  $("vdotBenchmark").textContent="No qualifying race or time-trial result found. Ordinary training runs and Garmin VO₂ max values are not used to invent a VDOT score.";
+  $("vdotPredictionSummary").textContent="Race predictions unavailable until a qualifying race or time-trial result is recorded.";
+  $("vdotPredictionRows").innerHTML='<tr><td colspan="3">No qualifying performance benchmark available.</td></tr>';
+  $("trainingPaceRows").innerHTML='<tr><td colspan="3">Training pace calculations unavailable until VDOT can be calculated.</td></tr>';
+  return;
+ }
+ const a=benchmark.activity,d=dateOf(a),score=benchmark.score;
+ $("vdotScore").textContent=score.toFixed(1);
+ $("vdotBenchmark").innerHTML=`<b>${a.activityName||"Qualifying performance"}</b><br>${d.toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"})} · ${formatBenchmarkTime(benchmark.time)} for ${(benchmark.distance/1000).toFixed(2)} km<br>${benchmark.source}${a.isPR?" · Garmin PR flag":""}<br>Calculated from the performance above; refreshed automatically after Garmin sync when a newer qualifying result is found.`;
+ $("vdotPredictionSummary").innerHTML=`<b>Current VDOT ${score.toFixed(1)}</b><br>Reference performance: ${a.activityName||"Race / time trial"} · ${d.toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"})} · ${formatRaceTime(benchmark.time)} (${(benchmark.distance/1000).toFixed(2)} km).`;
+ const distances=[["1500 m",1500],["3 km",3000],["5 km",5000],["10 km",10000],["Half marathon",21097.5],["Full marathon",42195]];
+ $("vdotPredictionRows").innerHTML=distances.map(([label,dist])=>{
+  const seconds=predictDanielsTime(dist,score),pace=seconds/(dist/1000);
+  return `<tr><td>${label}</td><td class="num">${formatRaceTime(seconds)}</td><td class="num">${formatPaceSeconds(pace)}/km</td></tr>`;
+ }).join("");
+ const bands=[
+  ["Zone 1","Easy (E)",0.59,0.74],
+  ["Zone 2","Marathon (M)",0.75,0.84],
+  ["Zone 3","Threshold (T)",0.83,0.88],
+  ["Zone 4","Interval (I)",0.95,1.00],
+  ["Zone 5","Repetition (R)",1.05,1.20]
+ ];
+ $("trainingPaceRows").innerHTML=bands.map(([zone,label,low,high])=>{
+  const slowerSpeed=danielsSpeedForVO2(score*low),fasterSpeed=danielsSpeedForVO2(score*high);
+  const fasterPace=60000/fasterSpeed,slowerPace=60000/slowerSpeed;
+  return `<tr><td class="pace-zone">${zone}</td><td>${label}</td><td class="num">${formatPaceSeconds(fasterPace)}–${formatPaceSeconds(slowerPace)}</td></tr>`;
+ }).join("");
+}
+
+function renderZones(runs){
+ const sums=Array(5).fill(0);runs.forEach(a=>{for(let i=1;i<=5;i++)sums[i-1]+=num(a[`hrTimeInZone_${i}`])||0});
+ const total=sums.reduce((s,x)=>s+x,0),colors=["#62b9d6","#58b76c","#a9c84e","#f1d64d","#f0a94f"];
+ $("hrZones").innerHTML=sums.map((v,i)=>`<div class="zone"><small>Zone ${i+1}</small><b>${fmtDuration(v)}</b><small>${total?(v/total*100).toFixed(1):"0.0"}% of reported zone time</small><div class="bar"><i style="width:${total?v/total*100:0}%;background:${colors[i]}"></i></div></div>`).join("");
+}
+function renderCalendar(){
+ const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7;
+ $("calendarMonth").textContent=calendarDate.toLocaleString("en",{month:"long",year:"numeric"});
+ const daily={};allRuns.filter(a=>runTypes.has(a.activityType?.typeKey)).forEach(a=>{let k=keyDate(dateOf(a));daily[k]=(daily[k]||0)+(num(a.distance)||0)/1000});
+ const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let html=names.map(n=>`<div class="dayname">${n}</div>`).join("");
+ for(let i=0;i<offset;i++)html+='<div class="day empty"></div>';
+ for(let day=1;day<=days;day++){let k=keyDate(new Date(y,m,day)),v=daily[k]||0;html+=`<div class="day ${v?"active":""}">${day}${v?`<span class="km">${v.toFixed(1)} km</span>`:""}</div>`}
+ $("calendar").innerHTML=html;
+}
+function periodMetrics(runs){
+ const dist=runs.reduce((s,a)=>s+(num(a.distance)||0),0)/1000,hrs=runs.reduce((s,a)=>s+(num(a.duration)||0),0)/3600;
+ const vals=key=>avg(runs.map(a=>a[key]));
+ return {runs:runs.length,dist,time:hrs,pace:dist?hrs*60/dist:null,hr:vals("averageHR"),cad:vals("averageRunningCadenceInStepsPerMinute"),gct:vals("avgGroundContactTime"),stride:vals("avgStrideLength"),vo:vals("avgVerticalOscillation"),vr:vals("avgVerticalRatio"),power:vals("avgPower")};
+}
+function renderCompare(){
+ const A=runsInRange($("aStart").value,$("aEnd").value),B=runsInRange($("bStart").value,$("bEnd").value),a=periodMetrics(A),b=periodMetrics(B);
+ const rows=[["Run count",a.runs,b.runs,""],["Distance (km)",a.dist,b.dist,""],["Training time (h)",a.time,b.time,""],["Average pace (min/km)",a.pace,b.pace,"lower"],["Average HR (bpm)",a.hr,b.hr,""],["Cadence (spm)",a.cad,b.cad,""],["Ground contact (ms)",a.gct,b.gct,"lower"],["Stride length (cm)",a.stride,b.stride,""],["Vertical oscillation (cm)",a.vo,b.vo,""],["Vertical ratio (%)",a.vr,b.vr,"lower"],["Average power (W)",a.power,b.power,""]];
+ const fmt=(v,row)=>v===null||v===undefined?"—":row[0].includes("pace")?fmtPace(v*60):v.toFixed(row[0].includes("(h)")?1:row[0].includes("count")?0:1);
+ $("compareResult").innerHTML=`<table><thead><tr><th>Metric</th><th>Period A</th><th>Period B</th><th>Change (B vs A)</th></tr></thead><tbody>${rows.map(r=>{let av=r[1],bv=r[2],delta=(av!==null&&bv!==null&&av!==0)?(bv-av)/Math.abs(av)*100:null,better=delta===null?"neutral":(r[3]==="lower"?(delta<0?"better":delta>0?"worse":"neutral"):(delta>0?"better":delta<0?"worse":"neutral"));return `<tr><td>${r[0]}</td><td class="num">${fmt(av,r)}</td><td class="num">${fmt(bv,r)}</td><td class="num ${better}">${delta===null?"—":`${delta>0?"+":""}${delta.toFixed(1)}%`}</td></tr>`}).join("")}</tbody></table>`;
+}
+const mechanics=[
+ ["Cadence","averageRunningCadenceInStepsPerMinute","spm",v=>v],
+ ["Stance / ground contact time","avgGroundContactTime","ms",v=>v],
+ ["Move · vertical ratio proxy","avgVerticalRatio","%",v=>v],
+ ["Flight time · derived","__flight","ms",v=>v],
+ ["Contact / flight ratio · derived","__ratio","ratio",v=>v],
+ ["Stride length","avgStrideLength","cm",v=>v/10],
+ ["Vertical oscillation","avgVerticalOscillation","cm",v=>v]
+];
+function metricValue(a,key){
+ if(key==="__flight"){let c=num(a.averageRunningCadenceInStepsPerMinute),g=num(a.avgGroundContactTime);return c>0&&g>0?60000/c-g:null}
+ if(key==="__ratio"){let c=num(a.averageRunningCadenceInStepsPerMinute),g=num(a.avgGroundContactTime),f=c>0&&g>0?60000/c-g:null;return f>0?g/f:null}
+ return num(a[key]);
+}
+function renderMechanics(){
+ const runs=runsInRange($("metricStart").value,$("metricEnd").value).sort((a,b)=>dateOf(a)-dateOf(b));
+ $("mechanicsCharts").innerHTML=mechanics.map((m,i)=>`<div class="card metric-card"><div class="section-head"><h3>${m[0]}</h3><span>${m[2]}</span></div><canvas id="mech${i}" class="chart"></canvas></div>`).join("");
+ mechanics.forEach((m,i)=>{let vals=runs.map(a=>{let v=metricValue(a,m[1]);return v===null?null:m[3](v)});drawChart("mech"+i,runs.map(a=>dateOf(a).toLocaleDateString("en",{month:"short",day:"numeric"})),vals,["#c8f169","#62d8d0","#ffad66","#e46d72","#a9c84e","#7fb6ee","#d7a3ff"][i],m[2],"Activity date",v=>v.toFixed(1))});
+}
+function setDefaults(){
+ const end=new Date(),start=new Date(end);start.setFullYear(start.getFullYear()-1);
+ const iso=d=>keyDate(d);
+ $("metricStart").value=iso(start);$("metricEnd").value=iso(end);
+ const bEnd=new Date(end),bStart=new Date(end);bStart.setDate(bStart.getDate()-29);
+ const aEnd=new Date(bStart);aEnd.setDate(aEnd.getDate()-1);const aStart=new Date(aEnd);aStart.setDate(aStart.getDate()-29);
+ $("aStart").value=iso(aStart);$("aEnd").value=iso(aEnd);$("bStart").value=iso(bStart);$("bEnd").value=iso(bEnd);
+}
+async function loadDashboard(){
+ const [a,d,m]=await Promise.all([
+ fetch("data/activities.json?ts="+Date.now()).then(r=>{if(!r.ok)throw Error("Could not load activities.json");return r.json()}),
+ fetch("data/activity_details.json?ts="+Date.now()).then(r=>{if(!r.ok)throw Error("Could not load activity_details.json");return r.json()}),
+ fetch("data/pull_metadata.json?ts="+Date.now()).then(r=>{if(!r.ok)throw Error("Could not load pull_metadata.json");return r.json()})
+ ]);
+ allRuns=a;allDetails=d;
+ $("syncMeta").textContent=`Last Garmin pull · ${new Date(m.last_pull_utc).toLocaleString()}`;
+ $("dateRange").textContent=`${m.start_date} to ${m.end_date} · ${a.length} Garmin activities`;
+ const running=a.filter(x=>runTypes.has(x.activityType?.typeKey));
+ const detailCount=Object.keys(d).length;
+ $("dataNote").textContent=`Data check: ${a.length} Garmin activity summaries and ${detailCount} detail records loaded (${a.length-detailCount} activities have no detail record). HR zone duration is available from Garmin activity summaries; lactate-threshold history is not present in this export.`;
+ renderOverview();renderMonthlyStats();renderVdotAndPaces();renderZones(running);renderCalendar();renderCompare();renderMechanics();renderRecent();
+}
+function renderRecent(){
+ const type=$("typeFilter").value,runs=allRuns.filter(a=>runTypes.has(a.activityType?.typeKey)&&(type==="all"||a.activityType?.typeKey===type)).sort((a,b)=>dateOf(b)-dateOf(a));
+ $("runRows").innerHTML=runs.slice(0,35).map(a=>{let d=dateOf(a),dist=(num(a.distance)||0)/1000,hr=num(a.averageHR),cad=num(a.averageRunningCadenceInStepsPerMinute);return `<tr><td>${d.toLocaleDateString("en",{day:"2-digit",month:"short",year:"numeric"})}</td><td><span class="activity-name">${a.activityName||"Run"}</span>${a.isPR?'<span class="tag">PR</span>':""}<div class="sub">${(a.activityType?.typeKey||"running").replaceAll("_"," ")}</div></td><td class="num">${dist.toFixed(2)} km</td><td class="num">${fmtPace(paceSec(a))}/km</td><td class="num">${hr?Math.round(hr):"—"}</td><td class="num">${cad?Math.round(cad):"—"}</td></tr>`}).join("")||'<tr><td colspan="6">No runs found.</td></tr>';
+}
+async function init(){
+ try{
+ setDefaults();
+ $("typeFilter").addEventListener("change",renderRecent);
+ $("compareBtn").addEventListener("click",renderCompare);
+ $("metricApply").addEventListener("click",renderMechanics);
+ $("prevMonth").addEventListener("click",()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()});
+ $("nextMonth").addEventListener("click",()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()});
+ await loadDashboard();
+ }catch(e){$("error").style.display="block";$("error").textContent=`Dashboard data could not be loaded: ${e.message}. Launch using start.command rather than opening index.html directly.`}
+}
+$("syncBtn").addEventListener("click",async()=>{
+ const btn=$("syncBtn"),status=$("syncStatus");btn.disabled=true;btn.textContent="Syncing…";status.textContent="Connecting to Garmin and downloading your latest activities. This may take a few minutes…";
+ try{const response=await fetch("/api/sync",{method:"POST"}),result=await response.json();if(!response.ok||!result.ok)throw Error(result.message||"Sync failed.");await loadDashboard();status.textContent=`Sync complete — ${result.activities} activities and ${result.details} detail records updated.`}
+ catch(e){status.textContent=`Sync failed: ${e.message}`}
+ finally{btn.disabled=false;btn.textContent="↻ Sync Garmin"}
+});
+window.addEventListener("resize",()=>{if(allRuns.length){renderOverview();renderMechanics()}});
+init();
+</script></body></html>
