@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820">
+<meta name="theme-color" content="#050708">
 <title>RunLab — Garmin Running Dashboard</title>
 <style>
 :root{--bg:#0b1117;--panel:#131d26;--panel2:#182530;--line:#263743;--muted:#91a4b2;--text:#f2f6f8;--lime:#c8f169;--cyan:#62d8d0;--orange:#ffad66;--red:#e46d72}
@@ -30,13 +30,56 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:9px 1
 .vdot-score{font-size:38px;font-weight:800;letter-spacing:-1.5px;color:var(--lime);font-variant-numeric:tabular-nums;margin:4px 0}
 .vdot-meta{font-size:11px;color:var(--muted);line-height:1.55}.vdot-table{min-width:440px}.vdot-table td,.pace-table td{font-variant-numeric:tabular-nums}
 .pace-table{min-width:560px}.pace-zone{font-weight:750;color:var(--lime)}.method-note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:10px}
+.activity-open{background:transparent;color:var(--text);padding:0;text-align:left;font-weight:700;border-radius:4px}.activity-open:hover{color:var(--lime);text-decoration:underline}.activity-modal{position:fixed;inset:0;background:#05090dcc;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.activity-modal.open{display:flex}.activity-dialog{width:min(900px,100%);max-height:90vh;overflow:auto;background:#111c25;border:1px solid #3b505d;border-radius:18px;padding:20px;box-shadow:0 24px 80px #0009}.activity-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.activity-dialog h2{margin:3px 0 4px;font-size:22px}.activity-close{background:#263743;color:var(--text);font-size:18px;padding:6px 11px}.activity-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.activity-kpi{background:#1a2933;border-radius:10px;padding:11px}.activity-kpi small{display:block;color:var(--muted);font-size:10px}.activity-kpi b{display:block;font-size:18px;margin-top:4px}.activity-detail-table{min-width:580px}.activity-detail-table td,.activity-detail-table th{font-variant-numeric:tabular-nums}.activity-section-title{font-size:14px;margin:18px 0 8px}.activity-footnote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}@media(max-width:600px){.activity-kpis{grid-template-columns:repeat(2,1fr)}.activity-dialog{padding:15px}}
 @media(max-width:850px){.vdot-layout{grid-template-columns:1fr}}
 
+
+ :root{--bg:#050708;--panel:#101416;--panel2:#171e20;--line:#273234;--muted:#91a09c;--text:#edf4f1;--lime:#55d6a5;--cyan:#62d8d0;--orange:#ffad66;--red:#e46d72}
+body{background:radial-gradient(ellipse at 82% -12%,#142a25 0,transparent 36%),var(--bg);color:var(--text)}
+.app-shell{display:grid;grid-template-columns:224px minmax(0,1fr);max-width:1600px;margin:0 auto;min-height:100vh}
+.sidebar{background:#090d0e;border-right:1px solid var(--line);padding:26px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:8px}
+.side-brand{display:flex;align-items:center;gap:11px;padding:0 8px 30px}.side-brand .logo{background:var(--lime);color:#07110d}.side-brand b{display:block;font-size:15px;letter-spacing:1px}.side-brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;margin-top:3px}
+.side-label{font-size:9px;color:#71817b;font-weight:800;letter-spacing:1.5px;padding:0 10px 6px}
+.nav-link{display:block;text-decoration:none;color:#a5b3ae;padding:11px 12px;border-radius:9px;font-size:12px;font-weight:650}.nav-link:hover,.nav-link.active{background:#14251e;color:var(--lime)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0;color:#84938d;font-size:9px;line-height:1.8;letter-spacing:.7px}.side-foot span{letter-spacing:0;font-size:10px}
+.wrap{max-width:none;width:100%;padding:30px clamp(18px,3vw,48px) 60px}
+body .card{background:linear-gradient(145deg,#111819,#0d1213);border-color:var(--line);box-shadow:0 5px 22px #0005}
+.pill{background:#14231d;border-color:#294b3c;color:#b9f1d8}
+button{background:var(--lime);color:#07110d}button:hover{background:#7be4bb}
+.control input,.control select,select{background:#11191a;color:var(--text);border-color:#344442}
+.insight,.zone,.day{background:#172021}.day{border-color:#273536}.day.active{border-color:var(--lime);background:#1b3028}.day .km{color:var(--lime)}
+.bar{background:#273536}.bar i{background:var(--lime)}
+.notice{background:#2b2117;color:#f5d2a9;border-color:#6b5032}
+.activity-dialog{background:#101819;color:var(--text);border-color:#344442}.activity-kpi{background:#192526}.activity-close{background:#263536;color:var(--text)}
+.activity-open{color:var(--text)}.activity-open:hover{color:var(--lime)}
+details.fold-group{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:#0e1415;box-shadow:0 5px 22px #0005;overflow:hidden}
+details.fold-group>summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:750}
+details.fold-group>summary::-webkit-details-marker{display:none}
+details.fold-group>summary:after{content:"＋";color:var(--lime);font-size:20px;font-weight:400}
+details.fold-group[open]>summary:after{content:"−"}
+details.fold-group>summary small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
+details.fold-group>.group-content{padding:0 16px 16px}
+details.fold-group .section{margin-top:12px}
+details.fold-group .section:first-child{margin-top:0}
+#stats .card{border-radius:14px}
+@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;z-index:20;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);display:block}.side-brand{padding:0 4px 8px}.side-brand .logo{width:32px;height:32px;font-size:18px}.side-label,.side-foot{display:none}.sidebar .nav-link{display:inline-block;padding:8px 10px;margin:2px 2px 0 0;font-size:11px}.wrap{padding-top:18px}}
+@media(max-width:560px){.sidebar{white-space:nowrap;overflow-x:auto}.side-brand{display:none}.sidebar .nav-link{font-size:10px}.hero h2{font-size:24px}.section-head{align-items:flex-start;flex-wrap:wrap}.activity-dialog{max-height:94vh}}
 </style>
 </head>
-<body><main class="wrap">
+<body><div class="app-shell">
+<aside class="sidebar">
+ <div class="side-brand"><div class="logo">R</div><div><b>RUNLAB</b><small>GARMIN PERFORMANCE</small></div></div>
+ <div class="side-label">WORKSPACE</div>
+ <a href="#overview" class="nav-link active">Overview</a>
+ <a href="#trainingGroup" class="nav-link">Training history</a>
+ <a href="#heartGroup" class="nav-link">Heart & mechanics</a>
+ <a href="#performanceGroup" class="nav-link">Performance</a>
+ <a href="#activitiesGroup" class="nav-link">Activity records</a>
+ <div class="side-foot">PERSONAL GARMIN DATA<br><span>Stored locally on your Mac</span></div>
+</aside>
+<main class="wrap">
 <header class="top"><div class="brand"><div class="logo">R</div><div><div class="eyebrow">Personal performance</div><h1>RUNLAB <span style="color:var(--muted);font-weight:400">/ GARMIN</span></h1></div></div><div class="meta" id="syncMeta">Loading your training data…</div></header>
-<section class="hero"><div><div class="eyebrow">Running overview</div><h2>Your training, <span class="accent">in focus.</span></h2><p id="dateRange">Your last 12 months of running</p></div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button id="syncBtn">↻ Sync Garmin</button><div class="pill">● LOCAL DATA · PRIVATE ON YOUR MAC</div></div></section>
+<section class="hero" id="overview"><div><div class="eyebrow">Running overview</div><h2>Your training, <span class="accent">in focus.</span></h2><p id="dateRange">Your last 12 months of running</p></div><div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button id="syncBtn">↻ Sync Garmin</button><div class="pill">● LOCAL DATA · PRIVATE ON YOUR MAC</div></div></section>
 <div id="error" class="notice" style="display:none"></div><div id="syncStatus" class="sync-status" role="status" aria-live="polite"></div>
 <section class="grid" id="stats"></section>
 
@@ -112,9 +155,31 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:9px 1
  <div class="card chart-card"><div class="section-head"><h3>Pace trend</h3><span>MIN / KM · LOWER IS FASTER</span></div><canvas id="paceChart" class="chart"></canvas><div class="muted-note">X-axis: activity date · Y-axis: average pace (min/km).</div></div>
 </section>
 <section class="section card"><div class="section-head"><h3>Recent runs</h3><select id="typeFilter"><option value="all">All running types</option><option value="running">Outdoor running</option><option value="track_running">Track running</option><option value="trail_running">Trail running</option><option value="treadmill_running">Treadmill running</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Activity</th><th class="num">Distance</th><th class="num">Pace</th><th class="num">Avg HR</th><th class="num">Cadence</th></tr></thead><tbody id="runRows"></tbody></table></div></section>
+<div class="activity-modal" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="activityTitle"><div class="activity-dialog"><div class="activity-dialog-head"><div><div class="eyebrow">Activity explorer</div><h2 id="activityTitle">Run details</h2><div class="sub" id="activitySubtitle"></div></div><button class="activity-close" id="activityClose" type="button" aria-label="Close activity details">×</button></div><div class="activity-kpis" id="activityKpis"></div><h3 class="activity-section-title">Garmin activity metrics</h3><div class="table-wrap"><table class="activity-detail-table"><tbody id="activityMetrics"></tbody></table></div><h3 class="activity-section-title">Garmin split summaries</h3><div class="table-wrap"><table class="activity-detail-table"><thead><tr><th>Split type</th><th class="num">Count</th><th class="num">Distance</th><th class="num">Duration</th><th class="num">Avg pace</th><th class="num">Avg HR</th><th class="num">Avg cadence</th></tr></thead><tbody id="activitySplits"></tbody></table></div><div class="activity-footnote" id="activityFootnote"></div></div></div>
 <div class="notice" id="dataNote">Metric note: averages are descriptive, not a medical assessment. RQ Runlevel and other proprietary scores are not recreated unless their formula can be validated.</div>
 <footer class="footer"><span>RUNLAB · Built for your personal Garmin training</span><span id="recordCount"></span></footer>
-</main>
+</main></div>
+
+<script>
+(function(){
+ const main=document.querySelector('main.wrap'); if(!main)return;
+ const direct=[...main.children];
+ const find=(test)=>direct.find(el=>el.tagName==='SECTION'&&test(el));
+ const byHeading=(txt)=>find(el=>(el.querySelector('h3')?.textContent||'').trim().toLowerCase().includes(txt.toLowerCase()));
+ const chartSections=direct.filter(el=>el.classList.contains('charts'));
+ const training=[main.querySelector('.monthly-table'),byHeading('Performance snapshot'),chartSections[0],byHeading('Training calendar')].filter(Boolean);
+ const heart=[byHeading('Heart-rate zone'),byHeading('Compare two training periods'),byHeading('Running mechanics')].filter(Boolean);
+ const performance=[chartSections[1],byHeading('Current running level'),chartSections[2]].filter(Boolean);
+ const activities=[byHeading('Recent runs')].filter(Boolean);
+ function group(id,title,desc,nodes,open=false){if(!nodes.length)return;const d=document.createElement('details');d.className='fold-group';d.id=id;d.open=open;const sum=document.createElement('summary');sum.innerHTML='<span>'+title+'<small>'+desc+'</small></span>';const content=document.createElement('div');content.className='group-content';main.insertBefore(d,nodes[0]);d.append(sum,content);nodes.forEach(n=>content.appendChild(n));}
+ group('trainingGroup','Training history','Monthly volume, calendar and training patterns',training,false);
+ group('heartGroup','Heart & mechanics','Heart-rate zones, period comparisons and running dynamics',heart,false);
+ group('performanceGroup','Performance','VO₂ max, VDOT, race predictions and training paces',performance,false);
+ group('activitiesGroup','Activity records','Browse individual runs and inspect their details',activities,true);
+ document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));a.classList.add('active');const target=document.querySelector(a.getAttribute('href'));if(target?.tagName==='DETAILS')target.open=true;}));
+})();
+</script>
+
 <script>
 const runTypes=new Set(["running","track_running","trail_running","treadmill_running","virtual_run"]);
 let allRuns=[],allDetails={};let calendarDate=new Date();
@@ -290,7 +355,7 @@ function periodMetrics(runs){
 function renderCompare(){
  const A=runsInRange($("aStart").value,$("aEnd").value),B=runsInRange($("bStart").value,$("bEnd").value),a=periodMetrics(A),b=periodMetrics(B);
  const rows=[["Run count",a.runs,b.runs,""],["Distance (km)",a.dist,b.dist,""],["Training time (h)",a.time,b.time,""],["Average pace (min/km)",a.pace,b.pace,"lower"],["Average HR (bpm)",a.hr,b.hr,""],["Cadence (spm)",a.cad,b.cad,""],["Ground contact (ms)",a.gct,b.gct,"lower"],["Stride length (cm)",a.stride,b.stride,""],["Vertical oscillation (cm)",a.vo,b.vo,""],["Vertical ratio (%)",a.vr,b.vr,"lower"],["Average power (W)",a.power,b.power,""]];
- const fmt=(v,row)=>v===null||v===undefined?"—":row[0].includes("pace")?fmtPace(v*60):v.toFixed(row[0].includes("(h)")?1:row[0].includes("count")?0:1);
+ const fmt=(v,row)=>v===null||v===undefined?"—":row[0].includes("pace")?fmtPace(v*60):v.toFixed(row[0].includes("(h)")?1:(row[0].includes("Ground contact")||row[0].includes("Vertical oscillation"))?0:row[0].includes("count")?0:1);
  $("compareResult").innerHTML=`<table><thead><tr><th>Metric</th><th>Period A</th><th>Period B</th><th>Change (B vs A)</th></tr></thead><tbody>${rows.map(r=>{let av=r[1],bv=r[2],delta=(av!==null&&bv!==null&&av!==0)?(bv-av)/Math.abs(av)*100:null,better=delta===null?"neutral":(r[3]==="lower"?(delta<0?"better":delta>0?"worse":"neutral"):(delta>0?"better":delta<0?"worse":"neutral"));return `<tr><td>${r[0]}</td><td class="num">${fmt(av,r)}</td><td class="num">${fmt(bv,r)}</td><td class="num ${better}">${delta===null?"—":`${delta>0?"+":""}${delta.toFixed(1)}%`}</td></tr>`}).join("")}</tbody></table>`;
 }
 const mechanics=[
@@ -310,7 +375,7 @@ function metricValue(a,key){
 function renderMechanics(){
  const runs=runsInRange($("metricStart").value,$("metricEnd").value).sort((a,b)=>dateOf(a)-dateOf(b));
  $("mechanicsCharts").innerHTML=mechanics.map((m,i)=>`<div class="card metric-card"><div class="section-head"><h3>${m[0]}</h3><span>${m[2]}</span></div><canvas id="mech${i}" class="chart"></canvas></div>`).join("");
- mechanics.forEach((m,i)=>{let vals=runs.map(a=>{let v=metricValue(a,m[1]);return v===null?null:m[3](v)});drawChart("mech"+i,runs.map(a=>dateOf(a).toLocaleDateString("en",{month:"short",day:"numeric"})),vals,["#c8f169","#62d8d0","#ffad66","#e46d72","#a9c84e","#7fb6ee","#d7a3ff"][i],m[2],"Activity date",v=>v.toFixed(1))});
+ mechanics.forEach((m,i)=>{let vals=runs.map(a=>{let v=metricValue(a,m[1]);return v===null?null:m[3](v)});drawChart("mech"+i,runs.map(a=>dateOf(a).toLocaleDateString("en",{month:"short",day:"numeric"})),vals,["#c8f169","#62d8d0","#ffad66","#e46d72","#a9c84e","#7fb6ee","#d7a3ff"][i],m[2],"Activity date",v=>Math.round(v).toString())});
 }
 function setDefaults(){
  const end=new Date(),start=new Date(end);start.setFullYear(start.getFullYear()-1);
@@ -336,12 +401,33 @@ async function loadDashboard(){
 }
 function renderRecent(){
  const type=$("typeFilter").value,runs=allRuns.filter(a=>runTypes.has(a.activityType?.typeKey)&&(type==="all"||a.activityType?.typeKey===type)).sort((a,b)=>dateOf(b)-dateOf(a));
- $("runRows").innerHTML=runs.slice(0,35).map(a=>{let d=dateOf(a),dist=(num(a.distance)||0)/1000,hr=num(a.averageHR),cad=num(a.averageRunningCadenceInStepsPerMinute);return `<tr><td>${d.toLocaleDateString("en",{day:"2-digit",month:"short",year:"numeric"})}</td><td><span class="activity-name">${a.activityName||"Run"}</span>${a.isPR?'<span class="tag">PR</span>':""}<div class="sub">${(a.activityType?.typeKey||"running").replaceAll("_"," ")}</div></td><td class="num">${dist.toFixed(2)} km</td><td class="num">${fmtPace(paceSec(a))}/km</td><td class="num">${hr?Math.round(hr):"—"}</td><td class="num">${cad?Math.round(cad):"—"}</td></tr>`}).join("")||'<tr><td colspan="6">No runs found.</td></tr>';
+ $("runRows").innerHTML=runs.slice(0,35).map(a=>{let d=dateOf(a),dist=(num(a.distance)||0)/1000,hr=num(a.averageHR),cad=num(a.averageRunningCadenceInStepsPerMinute);return `<tr><td>${d.toLocaleDateString("en",{day:"2-digit",month:"short",year:"numeric"})}</td><td><button class="activity-open" type="button" data-activity-id="${a.activityId}">${a.activityName||"Run"}</button>${a.isPR?'<span class="tag">PR</span>':""}<div class="sub">${(a.activityType?.typeKey||"running").replaceAll("_"," ")} · View details ↗</div></td><td class="num">${dist.toFixed(2)} km</td><td class="num">${fmtPace(paceSec(a))}/km</td><td class="num">${hr?Math.round(hr):"—"}</td><td class="num">${cad?Math.round(cad):"—"}</td></tr>`}).join("")||'<tr><td colspan="6">No runs found.</td></tr>';
+ $("runRows").querySelectorAll("[data-activity-id]").forEach(btn=>btn.addEventListener("click",()=>openActivity(btn.dataset.activityId)));
 }
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function detailPace(split){const speed=num(split.averageSpeed);return speed&&speed>0?fmtPace(1000/speed):"—"}
+function openActivity(id){
+ const activity=allRuns.find(a=>String(a.activityId)===String(id));if(!activity)return;
+ const detail=allDetails[String(id)]||allDetails[id]||{};const summary=detail.summaryDTO||{};
+ const value=(...keys)=>{for(const k of keys){const v=num(summary[k]??activity[k]);if(v!==null&&v!==0)return v}return null};
+ const date=dateOf(activity);$("activityTitle").textContent=activity.activityName||"Run details";$("activitySubtitle").textContent=`${date.toLocaleString("en",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})} · ${activity.activityType?.typeKey||"running"}`;
+ const dist=(value("distance")||0)/1000,duration=value("duration")||0,pace=dist?duration/60/dist:null;
+ const kpis=[["Distance",`${dist.toFixed(2)} km`],["Duration",fmtDuration(duration)],["Average pace",pace?`${fmtPace(pace*60)} /km`:"—"],["Average HR",value("averageHR")?`${Math.round(value("averageHR"))} bpm`:"—"]];
+ $("activityKpis").innerHTML=kpis.map(([l,v])=>`<div class="activity-kpi"><small>${l}</small><b>${v}</b></div>`).join("");
+ const metrics=[["Moving time",fmtDuration(value("movingDuration")||0)],["Elapsed time",fmtDuration(value("elapsedDuration")||0)],["Heart rate",`${value("averageHR")??"—"} avg · ${value("maxHR")??"—"} max bpm`],["Cadence",`${Math.round(value("averageRunCadence","averageRunningCadenceInStepsPerMinute")||0)||"—"} avg · ${value("maxRunCadence")??"—"} max spm`],["Elevation",`${Math.round(value("elevationGain")||0)} m gain · ${Math.round(value("elevationLoss")||0)} m loss`],["Power",`${value("averagePower")??"—"} W avg · ${value("maxPower")??"—"} W max`],["Running dynamics",`${value("groundContactTime")!==null?Math.round(value("groundContactTime")):"—"} ms contact · ${value("verticalOscillation")!==null?Math.round(value("verticalOscillation")):"—"} cm vertical · ${value("strideLength")!==null?Math.round(value("strideLength")):"—"} cm stride`],["Training effect",`${value("aerobicTrainingEffect")??"—"} aerobic · ${value("anaerobicTrainingEffect")??"—"} anaerobic`]];
+ $("activityMetrics").innerHTML=metrics.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+ const splits=Array.isArray(detail.splitSummaries)?detail.splitSummaries:[];$("activitySplits").innerHTML=splits.length?splits.map(sp=>`<tr><td>${safeText((sp.splitType||"Split").replaceAll("RWD_","").replaceAll("_"," "))}</td><td class="num">${sp.noOfSplits??1}</td><td class="num">${num(sp.distance)!==null?`${(num(sp.distance)/1000).toFixed(2)} km`:"—"}</td><td class="num">${num(sp.duration)!==null?fmtDuration(num(sp.duration)):"—"}</td><td class="num">${detailPace(sp)}</td><td class="num">${num(sp.averageHR)??"—"}</td><td class="num">${num(sp.averageRunCadence)??"—"}</td></tr>`).join(""):'<tr><td colspan="7">No split summaries are available for this activity.</td></tr>';
+ const lapCount=detail.metadataDTO?.lapCount;$("activityFootnote").textContent=detail.activityId?`Loaded from your saved Garmin activity detail. ${lapCount!=null?`Garmin reports ${lapCount} lap(s). `:""}The table above shows Garmin split summaries (grouped activity segments), not individual lap-by-lap records. Individual lap retrieval has not yet been connected.`:"No saved Garmin detail record was found for this run. Summary values above are from the activity list. Individual lap data is not available in this export.";
+ $("activityModal").classList.add("open");$("activityClose").focus();
+}
+function closeActivity(){$("activityModal").classList.remove("open");}
 async function init(){
  try{
  setDefaults();
  $("typeFilter").addEventListener("change",renderRecent);
+ $("activityClose").addEventListener("click",closeActivity);
+ $("activityModal").addEventListener("click",e=>{if(e.target===$("activityModal"))closeActivity()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeActivity()});
  $("compareBtn").addEventListener("click",renderCompare);
  $("metricApply").addEventListener("click",renderMechanics);
  $("prevMonth").addEventListener("click",()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()});
